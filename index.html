@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
 <title>Chat with PDF · Private AI on your device | pdfchat.wondermayank.in</title>
 <meta name="description" content="Chat with any PDF using a local AI that runs in your browser. Flashcards, mock tests, mind maps and cheat sheets. Private, free and works offline.">
@@ -77,7 +77,7 @@ button:active{box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--h
 .m.a{align-self:flex-start;background:var(--bg);box-shadow:4px 4px 9px var(--lo),-4px -4px 9px var(--hi)}
 .m.u{align-self:flex-end;background:linear-gradient(180deg,var(--blue2),var(--blue));color:#fff}
 .row{display:flex;gap:12px;align-items:center}
-.row input{flex:1;min-width:0;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px;padding:14px 18px;border-radius:24px}
+.row input{flex:1;min-width:0;border:0;outline:0;color:var(--ink);font:inherit;font-size:16px;padding:14px 18px;border-radius:24px;user-select:text;-webkit-user-select:text}
 .row input::placeholder{color:var(--mut)}
 .go{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--blue2),var(--blue));flex:none}
 .go svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -155,6 +155,7 @@ button.gear{width:40px;height:40px;border-radius:50%;padding:0;font-size:18px}
  .m{max-width:72%;font-size:16px}
  #sheet,#set{align-items:center}.panel{border-radius:30px;max-width:640px}
 }
+.row{flex:none;position:relative;z-index:3}.chips,.dock{flex:none}
 </style></head><body><div class="app">
 
 <div id="home">
@@ -218,7 +219,7 @@ button.gear{width:40px;height:40px;border-radius:50%;padding:0;font-size:18px}
   </aside>
   <div id="msgs" class="in"></div>
   <div class="row">
-    <input id="q" class="in" placeholder="Ask anything about your PDF…" autocomplete="off">
+    <input id="q" class="in" type="text" enterkeyhint="send" autocapitalize="sentences" spellcheck="true" placeholder="Ask anything about your PDF…" autocomplete="off">
     <button class="go" id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
   </div>
 </div>
@@ -328,7 +329,8 @@ function say(t,c,pg,live){
 }
 async function stream(m,max,cb){const s=await engine.chat.completions.create({stream:true,max_tokens:max,temperature:.4,messages:m});let a="";for await(const c of s){const t=c.choices[0]?.delta?.content||"";if(t){a+=t;cb(a)}}return a}
 async function ask(label,instr,broad){
-  if(busy||!engine)return;busy=chatBusy=true;$("#send").classList.add("stop");bump();
+  if(busy)return;
+  if(!engine){say("The AI is still getting ready 💙 "+$("#pre").textContent,"a");return}busy=chatBusy=true;$("#send").classList.add("stop");bump();
   say(label,"u");hist.push({r:"u",t:label});
   const d=say("","a",null,1),tx=d.querySelector(".tx");tx.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
   const c=broad?{text:docText(3500),pg:[]}:ctx(instr);let out="";
@@ -339,7 +341,7 @@ async function ask(label,instr,broad){
   d.classList.add("done");hist.push({r:"a",t:out,pg:c.pg});persist();
   busy=chatBusy=false;$("#send").classList.remove("stop");
 }
-const send=()=>{const q=$("#q").value.trim();if(!q||busy)return;$("#q").value="";ask(q,q)};
+const send=()=>{const q=$("#q").value.trim();if(!q||busy)return;if(!engine){say("The AI is still getting ready 💙 "+$("#pre").textContent,"a");return}$("#q").value="";ask(q,q);$("#q").focus()};
 $("#send").onclick=()=>chatBusy?engine.interruptGenerate():send();$("#q").onkeydown=e=>e.key==="Enter"&&send();
 $$(".chips button").forEach(b=>b.onclick=()=>{const[l,i]=b.dataset.p.split("|");ask(l,i,true)});
 
@@ -356,7 +358,7 @@ const fail=()=>{pb.innerHTML="";pb.append(el("div","wait","That didn't come out 
 async function gen(user,max,cb){toolBusy=busy=true;try{await stream([{role:"system",content:"You work from this document:\n"+docText(5000)+LN()},{role:"user",content:user}],max,cb)}catch(e){}toolBusy=busy=false}
 const TT={flash:"Flashcards",test:"Mock Test",mind:"Mind Map",cheat:"Cheat Sheet"};
 $$(".dock button").forEach(b=>b.onclick=()=>{
-  if(busy||!engine)return;const k=b.dataset.k;bump();$("#pt").textContent=TT[k];exp={title:TT[k],text:""};pb.innerHTML="";sheet.classList.remove("hide");
+  if(busy)return;if(!engine){say("The AI is still getting ready 💙 "+$("#pre").textContent,"a");return}const k=b.dataset.k;bump();$("#pt").textContent=TT[k];exp={title:TT[k],text:""};pb.innerHTML="";sheet.classList.remove("hide");
   ({flash:runFlash,test:testOpts,mind:runMind,cheat:runCheat})[k]();
 });
 function flashUI(){
