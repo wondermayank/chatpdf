@@ -132,6 +132,29 @@ button.gear{width:40px;height:40px;border-radius:50%;padding:0;font-size:18px}
 #home,#load{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start;justify-content:safe center;padding:52px 2px 20px}
 #home>*,#load>*{flex:none}
 #set .panel{overflow-y:auto}
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track{background:var(--bg);border-radius:12px;margin:10px 0;box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi)}
+::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--blue2),var(--blue));border-radius:12px;border:4px solid var(--bg);box-shadow:2px 2px 5px var(--lo),-2px -2px 5px var(--hi)}
+::-webkit-scrollbar-thumb:hover{filter:brightness(1.08)}
+::-webkit-scrollbar-corner{background:transparent}
+.chips::-webkit-scrollbar,.dock::-webkit-scrollbar{height:0}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--blue) var(--bg)}}
+.side{display:contents}.sbh{display:none}
+.top{order:1}#msgs{order:2}.chips{order:3}.dock{order:4}.row{order:5}
+@media(min-width:900px){
+ .app{max-width:1320px;padding:24px 36px}
+ #home>.seg,#home>#drop,#home>#cont{max-width:560px}
+ #chat:not(.hide){display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px 28px}
+ .top,.chips,.dock,#msgs,.row{order:0}
+ .side{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:30px;grid-column:1;grid-row:1/3;overflow-y:auto;min-height:0}
+ .sbh{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+ .chips{flex-direction:column;overflow:visible;padding:4px 2px 8px}.chips button{width:100%;text-align:left;font-size:14px}
+ .dock{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grp{display:contents}.dock button{width:100%;padding:16px 0 12px;font-size:12px}
+ #msgs{grid-column:2;grid-row:1;padding:26px 30px}
+ .row{grid-column:2;grid-row:2}
+ .m{max-width:72%;font-size:16px}
+ #sheet,#set{align-items:center}.panel{border-radius:30px;max-width:640px}
+}
 </style></head><body><div class="app">
 
 <div id="home">
@@ -169,17 +192,19 @@ button.gear{width:40px;height:40px;border-radius:50%;padding:0;font-size:18px}
 </div>
 
 <div id="chat" class="hide">
+  <aside class="side out">
   <div class="top">
     <div class="bot sm"><i></i><i></i></div>
     <div class="nm"><b>PDF Assistant</b><span id="nm"></span></div>
     <span id="stk" class="stk"></span><button class="gear out" aria-label="Settings">⚙</button><button onclick="location.reload()">New</button>
   </div>
-  <div id="msgs" class="in"></div>
+  <div class="sbh">Quick actions</div>
   <div class="chips">
     <button class="out" data-p="Summarize this PDF|Summarize the document in a short, clear way.">✨ Summarize</button>
     <button class="out" data-p="Key points|List the key points of the document as short bullets.">🔑 Key points</button>
     <button class="out" data-p="Explain simply|Explain this document in very simple words, like to a beginner.">💡 Explain simply</button>
   </div>
+  <div class="sbh">Study tools</div>
   <div class="dock">
     <div class="grp">
       <button data-k="mind" aria-label="Mind Map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg><span>Mind Map</span></button>
@@ -190,6 +215,8 @@ button.gear{width:40px;height:40px;border-radius:50%;padding:0;font-size:18px}
       <button data-k="test" aria-label="Mock Test"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Mock Test</span></button>
     </div>
   </div>
+  </aside>
+  <div id="msgs" class="in"></div>
   <div class="row">
     <input id="q" class="in" placeholder="Ask anything about your PDF…" autocomplete="off">
     <button class="go" id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
