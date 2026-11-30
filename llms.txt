@@ -1,0 +1,20 @@
+# Chat with PDF
+
+> A free, private web app that lets you chat with any PDF using a small AI model that runs entirely in your browser (WebLLM + WebGPU). No uploads, no account, no server. Built by wondermayank. Live at https://pdfchat.wondermayank.in
+
+Your PDF is read on your device with pdf.js, and answers are generated locally. After the first model download it works offline and can be installed as a PWA.
+
+## Main pages
+- [Chat with PDF app](https://pdfchat.wondermayank.in/): drag and drop a PDF, then ask questions
+- [Full documentation for LLMs](https://pdfchat.wondermayank.in/llms-full.txt): complete description of features, privacy, models and FAQ
+
+## Features
+- Ask questions about a PDF; answers stream word by word and cite page numbers
+- Quick actions: Summarize, Key points, Explain simply
+- Study tools: Flashcards (know / review again), Mock Test (5 or 10 questions, easy to hard, weak topic report), Mind Map, Cheat Sheet
+- Copy any answer; export flashcards, tests, mind maps and cheat sheets to PDF
+- Three model sizes: Fast (~200 MB), Normal (~400 MB), Smarter (~1 GB)
+- Saves your last PDF and chat on-device; installable PWA; answer language and accent colour settings
+
+## Optional
+- [Sitemap](https://pdfchat.wondermayank.in/sitemap.xml)
